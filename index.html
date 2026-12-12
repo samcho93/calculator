@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e293b" />
+  <meta name="description" content="간단하고 세련된 PWA 전자계산기 웹앱" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PWA 전자계산기</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <div class="title-area">
+        <h1>계산기</h1>
+        <span id="offline-badge" class="badge hidden">오프라인 모드</span>
+      </div>
+      <div class="header-actions">
+        <button id="install-btn" class="icon-btn hidden" title="앱 설치" aria-label="앱 설치">
+          설치
+        </button>
+        <button id="history-toggle-btn" class="icon-btn" title="계산 기록" aria-label="계산 기록">
+          기록
+        </button>
+      </div>
+    </header>
+
+    <section class="display-panel" aria-live="polite">
+      <div id="expression-display" class="expression"></div>
+      <div id="result-display" class="result">0</div>
+    </section>
+
+    <section class="keypad" role="group" aria-label="계산기 키패드">
+      <button class="key key-func" data-action="clear">AC</button>
+      <button class="key key-func" data-action="backspace" aria-label="지우기">⌫</button>
+      <button class="key key-func" data-action="percent">%</button>
+      <button class="key key-op" data-value="/">÷</button>
+
+      <button class="key" data-value="7">7</button>
+      <button class="key" data-value="8">8</button>
+      <button class="key" data-value="9">9</button>
+      <button class="key key-op" data-value="*">×</button>
+
+      <button class="key" data-value="4">4</button>
+      <button class="key" data-value="5">5</button>
+      <button class="key" data-value="6">6</button>
+      <button class="key key-op" data-value="-">−</button>
+
+      <button class="key" data-value="1">1</button>
+      <button class="key" data-value="2">2</button>
+      <button class="key" data-value="3">3</button>
+      <button class="key key-op" data-value="+">+</button>
+
+      <button class="key" data-action="negate">+/−</button>
+      <button class="key" data-value="0">0</button>
+      <button class="key" data-value=".">.</button>
+      <button class="key key-eq" data-action="equals">=</button>
+    </section>
+
+    <aside id="history-drawer" class="history-drawer hidden" aria-label="계산 기록 패널">
+      <div class="history-header">
+        <h2>계산 기록</h2>
+        <div>
+          <button id="clear-history-btn" class="text-btn">전체 삭제</button>
+          <button id="close-history-btn" class="text-btn">닫기</button>
+        </div>
+      </div>
+      <ul id="history-list" class="history-list">
+        <li class="empty-history">기록이 없습니다.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

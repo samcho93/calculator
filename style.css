@@ -1,0 +1,256 @@
+:root {
+  --bg-page: #0f172a;
+  --bg-calc: #1e293b;
+  --bg-display: #0f172a;
+  --bg-key: #334155;
+  --bg-key-hover: #475569;
+  --bg-key-func: #475569;
+  --bg-key-op: #2563eb;
+  --bg-key-op-hover: #3b82f6;
+  --bg-key-eq: #10b981;
+  --bg-key-eq-hover: #34d399;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --radius-lg: 24px;
+  --radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.app-container {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background-color: var(--bg-calc);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.title-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-header h1 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.badge {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #f59e0b;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: var(--bg-key);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--bg-key-hover);
+}
+
+#install-btn {
+  background: #2563eb;
+}
+
+.display-panel {
+  background-color: var(--bg-display);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  text-align: right;
+  margin-bottom: 18px;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  word-break: break-all;
+}
+
+.expression {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  min-height: 1.4em;
+  margin-bottom: 6px;
+}
+
+.result {
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  height: 62px;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-key);
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.15s ease;
+  user-select: none;
+}
+
+.key:hover {
+  background-color: var(--bg-key-hover);
+}
+
+.key:active {
+  transform: scale(0.95);
+}
+
+.key-func {
+  background-color: var(--bg-key-func);
+  color: #e2e8f0;
+  font-size: 1.15rem;
+}
+
+.key-op {
+  background-color: var(--bg-key-op);
+  font-size: 1.45rem;
+}
+
+.key-op:hover {
+  background-color: var(--bg-key-op-hover);
+}
+
+.key-eq {
+  background-color: var(--bg-key-eq);
+  color: #064e3b;
+  font-size: 1.5rem;
+}
+
+.key-eq:hover {
+  background-color: var(--bg-key-eq-hover);
+}
+
+.history-drawer {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.97);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.history-header h2 {
+  font-size: 1.05rem;
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: #60a5fa;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 12px;
+}
+
+.history-list {
+  list-style: none;
+  margin-top: 12px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-item {
+  background: var(--bg-calc);
+  padding: 12px;
+  border-radius: 12px;
+  text-align: right;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.history-item:hover {
+  background: var(--bg-key);
+}
+
+.history-item .hist-exp {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.history-item .hist-res {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.empty-history {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-top: 40px;
+  font-size: 0.95rem;
+}
+
+.hidden {
+  display: none !important;
+}
